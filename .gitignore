@@ -1,0 +1,10 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Model artifacts and generated reports
+models/*.pkl
+reports/*.png
+
+# Misc
+*.log
