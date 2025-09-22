@@ -1,22 +1,22 @@
 """Model definition helpers."""
 from __future__ import annotations
 
-from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
 
 
 def build_model(random_state: int = 42) -> Pipeline:
-    """Return a simple pipeline with scaling and logistic regression."""
+    """Return a pipeline featuring a random forest classifier."""
     return Pipeline(
         steps=[
-            ("scaler", StandardScaler()),
             (
                 "classifier",
-                LogisticRegression(
-                    max_iter=1000,
+                RandomForestClassifier(
+                    n_estimators=200,
+                    max_depth=None,
+                    min_samples_split=2,
                     random_state=random_state,
-                    class_weight="balanced",
+                    class_weight="balanced_subsample",
                 ),
             ),
         ]
